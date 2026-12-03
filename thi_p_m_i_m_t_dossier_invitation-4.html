@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Mật — Graduation Invitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4EFE6',
+                        paperDark: '#E6DEC8',
+                        ink: '#1C1917',
+                        inkFaded: '#57534E',
+                        crimson: '#991B1B',
+                        crimsonDark: '#7F1D1D',
+                        brass: '#92400E',
+                        dossierBg: '#231D18'
+                    },
+                    fontFamily: {
+                        typewriter: ['"Courier Prime"', 'monospace'],
+                        serifTitle: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #120E0B;
+            background-image:
+                radial-gradient(circle at 50% 15%, rgba(146, 64, 14, 0.16), transparent 60%),
+                radial-gradient(circle at 85% 85%, rgba(153, 27, 27, 0.12), transparent 55%);
+            color: #1C1917;
+            font-family: 'Courier Prime', monospace;
+            overflow-x: hidden;
+        }
+
+        .nostalgia-sheet {
+            background-color: #F2EBD9;
+            background-image:
+                repeating-linear-gradient(
+                    180deg,
+                    rgba(120, 83, 42, 0.06) 0px,
+                    rgba(120, 83, 42, 0.06) 1px,
+                    transparent 1px,
+                    transparent 32px
+                ),
+                radial-gradient(circle at 12% 14%, rgba(146, 64, 14, 0.11), transparent 36%),
+                radial-gradient(circle at 90% 82%, rgba(120, 53, 15, 0.12), transparent 40%),
+                linear-gradient(165deg, rgba(255, 251, 240, 0.65) 0%, rgba(226, 213, 184, 0.55) 100%);
+            box-shadow:
+                0 30px 75px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(146, 64, 14, 0.28),
+                inset 0 0 105px rgba(120, 72, 24, 0.22);
+        }
+
+        .wax-seal {
+            background: radial-gradient(circle at 30% 26%, #E03131 0%, #991B1B 56%, #540A0A 100%);
+            box-shadow:
+                0 14px 32px rgba(0, 0, 0, 0.65),
+                0 0 0 6px rgba(153, 27, 27, 0.18),
+                inset 0 3px 6px rgba(255, 220, 220, 0.4),
+                inset 0 -5px 12px rgba(35, 0, 0, 0.75);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.07) rotate(3deg);
+            box-shadow:
+                0 18px 38px rgba(153, 27, 27, 0.6),
+                0 0 0 8px rgba(224, 49, 49, 0.24),
+                inset 0 3px 7px rgba(255, 230, 230, 0.5),
+                inset 0 -5px 12px rgba(35, 0, 0, 0.8);
+        }
+
+        .wax-seal:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dossier-enter {
+            animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .dossier-line {
+            border-bottom: 1px dashed rgba(28, 25, 23, 0.22);
+        }
+
+        .typewriter-cursor::after {
+            content: '▋';
+            display: inline-block;
+            margin-left: 2px;
+            color: #991B1B;
+            animation: cursorBlink 0.75s step-end infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .nostalgia-sheet {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 md:p-8 selection:bg-crimson selection:text-white">
+
+    <!-- Thông báo nổi góc dưới -->
+    <div id="toast-banner" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-950/95 text-amber-50 px-4 py-2.5 rounded-xl shadow-2xl border border-amber-500/40 text-xs sm:text-sm hidden transition-all duration-300">
+        <span id="toast-message">Đã sao chép vào bộ nhớ tạm</span>
+    </div>
+
+    <!-- Thanh điều khiển góc trên (chỉ hiển thị khi đã mở mật thư) -->
+    <div id="top-controls" class="no-print fixed top-3 right-3 sm:top-5 sm:right-5 z-40 flex flex-wrap items-center justify-end gap-2 hidden">
+        <button type="button" id="btn-toggle-sound" onclick="toggleSound()" class="bg-stone-900/90 hover:bg-stone-800 text-amber-100 border border-amber-700/45 px-3 py-2 rounded-xl text-xs font-typewriter shadow-lg backdrop-blur-md transition flex items-center gap-1.5 cursor-pointer">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label" class="hidden sm:inline">Âm thanh: Bật</span>
+        </button>
+        <button type="button" id="btn-replay-type" onclick="runDossierTypewriter()" class="bg-stone-900/90 hover:bg-stone-800 text-amber-100 border border-amber-700/45 px-3 py-2 rounded-xl text-xs font-typewriter shadow-lg backdrop-blur-md transition flex items-center gap-1.5 cursor-pointer">
+            <span>⌨️</span>
+            <span class="hidden sm:inline">Gõ lại</span>
+        </button>
+        <button type="button" id="btn-skip-type" onclick="skipTypewriter()" class="bg-stone-900/90 hover:bg-stone-800 text-amber-100 border border-amber-700/45 px-3 py-2 rounded-xl text-xs font-typewriter shadow-lg backdrop-blur-md transition flex items-center gap-1.5 cursor-pointer">
+            <span>⏭️</span>
+            <span class="hidden sm:inline">Hiện toàn bộ</span>
+        </button>
+        <button type="button" id="btn-open-editor" onclick="openEditorModal()" class="bg-gradient-to-b from-red-700 to-crimsonDark hover:from-red-600 hover:to-red-900 text-amber-50 border border-amber-400/35 px-3.5 py-2 rounded-xl text-xs font-typewriter font-bold shadow-lg transition flex items-center gap-1.5 cursor-pointer">
+            <span>✍️</span>
+            <span>Tùy Chỉnh</span>
+        </button>
+    </div>
+
+    <!-- MÀN HÌNH 1: BÌA HỒ SƠ NIÊM PHONG -->
+    <section id="cover-screen" class="w-full max-w-2xl mx-auto transition-all duration-300">
+        <div class="bg-gradient-to-b from-[#28211B] to-[#1C1713] border-2 border-amber-700/50 rounded-3xl p-6 sm:p-10 md:p-12 shadow-[0_30px_80px_rgba(0,0,0,0.85)] relative overflow-hidden text-amber-50">
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute top-3.5 left-3.5 w-6 h-6 border-t-2 border-l-2 border-amber-500/50 rounded-tl"></div>
+            <div class="pointer-events-none absolute top-3.5 right-3.5 w-6 h-6 border-t-2 border-r-2 border-amber-500/50 rounded-tr"></div>
+            <div class="pointer-events-none absolute bottom-3.5 left-3.5 w-6 h-6 border-b-2 border-l-2 border-amber-500/50 rounded-bl"></div>
+            <div class="pointer-events-none absolute bottom-3.5 right-3.5 w-6 h-6 border-b-2 border-r-2 border-amber-500/50 rounded-br"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs tracking-[0.2em] text-amber-300/85 uppercase mb-6 relative z-10">
+                <div>
+                    <div class="font-bold">HỒ SƠ LƯU TRỮ</div>
+                    <div id="cover-archive-code" class="text-amber-400/75 text-[10px] mt-0.5">MÃ LƯU TRỮ: GRAD-2026 // PYN-2810</div>
+                </div>
+                <div class="border border-dashed border-amber-500/50 bg-amber-950/30 px-3.5 py-1.5 rounded-lg text-center">
+                    <div class="text-[10px] font-bold text-amber-300">CHUYỂN PHÁT KHẨN</div>
+                </div>
+            </div>
+
+            <div class="text-center my-6 sm:my-8 relative z-10">
+                <div class="inline-block border-2 border-red-500/75 text-red-300 px-3.5 py-1 rounded-md text-xs sm:text-sm font-bold tracking-[0.25em] uppercase -rotate-2 mb-4 bg-red-950/40 shadow-inner">
+                    GRADUATION INVITATION
+                </div>
+                <h1 class="font-serifTitle text-4xl sm:text-6xl font-bold text-amber-50 tracking-wide mb-3 drop-shadow">
+                    MẬT THƯ
+                </h1>
+                <p class="text-xs sm:text-sm text-amber-200/80 max-w-md mx-auto leading-relaxed italic">
+                    "Thư mời đặc biệt từ Phạm Yến Nhi — Vui lòng phá vỡ niêm phong để giải mã thông tin."
+                </p>
+            </div>
+
+            <!-- Thanh đổi nhanh tên khách mời cho chính chủ ngay ngoài bìa -->
+            <div id="cover-owner-bar" class="no-print max-w-md mx-auto mb-6 relative z-10 bg-stone-950/60 border border-amber-700/40 rounded-2xl p-3">
+                <label for="cover-quick-guest-input" class="block text-[10px] uppercase tracking-widest text-amber-300/85 font-bold mb-1.5">
+                    👤 Đổi tên khách mời nhanh (Chính chủ)
+                </label>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="cover-quick-guest-input" placeholder="Nhập tên người nhận..." class="flex-1 bg-stone-900 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-amber-50 outline-none">
+                    <button type="button" onclick="saveCoverGuestName()" class="px-3.5 py-2 rounded-xl bg-amber-700/80 hover:bg-amber-600 text-amber-50 text-xs font-bold tracking-wider uppercase transition cursor-pointer shrink-0">
+                        Lưu tên
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center my-6 relative z-10">
+                <button type="button" id="wax-seal-btn" onclick="openDossier()" aria-label="Mở mật thư" class="wax-seal w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center text-amber-50 cursor-pointer border-4 border-red-950/70 select-none">
+                    <svg class="w-8 h-8 mb-1 text-amber-100/95" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+                    </svg>
+                    <span class="text-[11px] font-bold tracking-[0.18em] uppercase leading-tight text-center">MỞ MẬT<br>THƯ</span>
+                </button>
+                <span class="text-[11px] text-amber-300/75 tracking-widest uppercase mt-4 animate-pulse">
+                    Nhấn vào dấu sáp để giải mật tài liệu
+                </span>
+            </div>
+
+            <div class="border-t border-amber-800/45 pt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs text-amber-300/65 relative z-10">
+                <span>BẢO MẬT CẤP ĐỘ: KỶ YẾU 2026</span>
+                <span>PHẠM YẾN NHI • HÀ NỘI</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: NỘI DUNG MẬT THƯ CHI TIẾT -->
+    <main id="dossier-screen" class="w-full max-w-3xl mx-auto hidden">
+        <article class="nostalgia-sheet rounded-3xl p-5 sm:p-9 md:p-12 relative border-2 border-amber-900/35">
+            <div class="pointer-events-none absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-brass/55 rounded-tl"></div>
+            <div class="pointer-events-none absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-brass/55 rounded-tr"></div>
+            <div class="pointer-events-none absolute bottom-3.5 left-3.5 w-5 h-5 border-b-2 border-l-2 border-brass/55 rounded-bl"></div>
+            <div class="pointer-events-none absolute bottom-3.5 right-3.5 w-5 h-5 border-b-2 border-r-2 border-brass/55 rounded-br"></div>
+
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-brass/55 pb-4 mb-6">
+                <div>
+                    <div id="dossier-doc-number" class="text-xs sm:text-sm font-bold tracking-[0.15em] text-crimson uppercase">
+                        HỒ SƠ SỐ: #GRAD-2026 // pyn-2810
+                    </div>
+                </div>
+                <div class="border border-brass/60 bg-amber-950/5 text-brass px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase -rotate-2">
+                    TOP SECRET
+                </div>
+            </div>
+
+            <!-- Dòng người nhận + Đổi tên khách mời trực tiếp cho chính chủ -->
+            <!-- Tên khách mời + Đổi tên khách mời trực tiếp cho chính chủ -->
+            <div class="mb-6 bg-amber-950/[0.04] border border-dashed border-brass/45 rounded-2xl px-4 py-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs sm:text-sm italic font-bold text-brass">Gửi tới:</span>
+                        <span id="dossier-greeting" class="font-serifTitle text-lg sm:text-xl font-bold text-ink min-h-[1.5em]"></span>
+                    </div>
+                    <button type="button" id="btn-quick-guest" onclick="toggleInlineGuestEditor()" class="no-print text-xs text-crimson hover:text-crimsonDark font-bold underline underline-offset-4 cursor-pointer">
+                        Đổi tên khách mời
+                    </button>
+                </div>
+
+                <!-- Form đổi tên nhanh ngay trên trang thư -->
+                <div id="inline-guest-editor" class="no-print hidden pt-2 border-t border-dashed border-brass/30 flex flex-wrap sm:flex-nowrap items-center gap-2">
+                    <input type="text" id="inline-guest-input" placeholder="Nhập tên khách mời mới..." class="flex-1 bg-white/75 border border-brass/45 focus:border-crimson rounded-xl px-3 py-1.5 text-xs sm:text-sm text-ink outline-none">
+                    <button type="button" onclick="applyInlineGuestName()" class="px-3.5 py-1.5 rounded-xl bg-crimson hover:bg-crimsonDark text-amber-50 text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0">
+                        Cập nhật tên
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-7 space-y-2 text-center sm:text-left">
+                <h2 id="dossier-title" class="font-serifTitle text-2xl sm:text-4xl font-bold text-ink leading-snug min-h-[1.3em]"></h2>
+                <p id="dossier-subtitle" class="text-sm sm:text-base italic text-brass font-medium min-h-[1.5em]"></p>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-ink/95 mb-8 px-1 sm:px-2">
+                <p id="type-para-1" class="min-h-[1.6em]"></p>
+                <p id="type-para-2" class="min-h-[2.4em]"></p>
+            </div>
+
+            <div class="bg-amber-950/[0.045] border border-brass/35 rounded-2xl p-4 sm:p-6 mb-4">
+                <h3 class="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-brass border-b border-dashed border-brass/35 pb-2.5 mb-4">
+                    THÔNG TIN SỰ KIỆN
+                </h3>
+
+                <div class="space-y-3.5 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 dossier-line pb-3">
+                        <span class="sm:col-span-4 text-xs uppercase tracking-wider text-inkFaded font-bold">01. THỜI GIAN:</span>
+                        <span id="type-time" class="sm:col-span-8 font-bold text-ink min-h-[1.3em]"></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 dossier-line pb-3">
+                        <span class="sm:col-span-4 text-xs uppercase tracking-wider text-inkFaded font-bold">02. ĐỊA ĐIỂM BÍ MẬT:</span>
+                        <div class="sm:col-span-8">
+                            <div id="location-cipher-box" class="group cursor-pointer inline-flex flex-wrap items-center gap-2 rounded-lg px-2 py-1 -mx-2 hover:bg-crimson/5 transition">
+                                <span id="type-location" class="font-mono text-sm sm:text-base font-bold text-crimson tracking-wider transition-colors"></span>
+                                <span id="cipher-badge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-crimson/15 text-crimson border border-crimson/30 uppercase tracking-wider font-bold animate-pulse">
+                                    🔐 Chạm hoặc di chuột để giải mã
+                                </span>
+                            </div>
+                            <p id="location-note" class="text-xs text-inkFaded italic mt-1.5 hidden"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 pt-1">
+                        <span class="sm:col-span-4 text-xs uppercase tracking-wider text-inkFaded font-bold">03. PHƯƠNG THỨC LIÊN LẠC:</span>
+                        <span id="type-contact" class="sm:col-span-8 font-bold text-ink min-h-[1.3em]"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-dashed border-brass/40 flex flex-wrap items-center justify-between gap-2 text-xs italic text-brass">
+                <span>"Thanh xuân như một cơn mưa rào..."</span>
+            </div>
+        </article>
+    </main>
+
+    <!-- MODAL TÙY CHỈNH NỘI DUNG & TẠO LINK CÁ NHÂN HÓA -->
+    <div id="editor-modal" class="no-print fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-gradient-to-b from-[#28211B] to-[#1B1612] text-amber-50 border border-amber-700/50 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl my-auto">
+            <div class="flex items-start justify-between gap-4 border-b border-amber-800/50 pb-4 mb-5">
+                <div>
+                    <div class="text-[10px] uppercase tracking-[0.22em] text-amber-400 font-bold mb-1">GRADUATION INVITATION</div>
+                    <h2 class="font-serifTitle text-2xl font-bold text-amber-50">Tùy Chỉnh Thông Tin Thiệp</h2>
+                </div>
+                <button type="button" onclick="closeEditorModal()" aria-label="Đóng bảng tùy chỉnh" class="w-9 h-9 rounded-full bg-stone-900 hover:bg-stone-800 border border-amber-700/45 text-amber-200 flex items-center justify-center cursor-pointer shrink-0">
+                    ✕
+                </button>
+            </div>
+
+            <form id="editor-form" onsubmit="applyEditorChanges(event)" class="space-y-4 text-xs sm:text-sm">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Tên khách mời (hiển thị trên thiệp)
+                    </label>
+                    <input type="text" id="input-guest-name" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Mã hồ sơ
+                    </label>
+                    <input type="text" id="input-doc-number" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Tiêu đề lễ tốt nghiệp
+                    </label>
+                    <input type="text" id="input-title" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Phụ đề / lời nhắn ngắn
+                    </label>
+                    <input type="text" id="input-subtitle" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Nội dung mật thư (đoạn 1)
+                    </label>
+                    <textarea id="input-para-1" rows="2" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Nội dung mật thư (đoạn 2)
+                    </label>
+                    <textarea id="input-para-2" rows="3" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Thời gian
+                    </label>
+                    <input type="text" id="input-time" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Địa điểm bí mật
+                    </label>
+                    <input type="text" id="input-location" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Ghi chú địa điểm (hiện sau khi giải mã)
+                    </label>
+                    <input type="text" id="input-location-note" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-amber-300/90 font-bold mb-1.5">
+                        Phương thức liên lạc
+                    </label>
+                    <input type="text" id="input-contact" class="w-full bg-stone-900/90 border border-amber-800/60 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-amber-50 outline-none">
+                </div>
+
+                <div class="pt-2 space-y-2.5">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-crimson hover:bg-crimsonDark text-amber-50 font-bold tracking-wider uppercase shadow-lg transition cursor-pointer">
+                        Áp dụng &amp; chạy hiệu ứng đánh chữ
+                    </button>
+                    <button type="button" id="btn-copy-guest-link" onclick="copyPersonalizedGuestLink()" class="w-full py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 border border-amber-700/50 font-bold tracking-wider uppercase transition cursor-pointer">
+                        🔗 Tạo &amp; sao chép link mời kèm tên khách
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_DATA = {
+            guestName: 'Bạn thân mến',
+            archiveCode: 'GRAD-2026 // PYN-2810',
+            docNumber: 'HỒ SƠ SỐ: #GRAD-2026 // pyn-2810',
+            title: 'Ngày kỷ yếu của Phạm Yến Nhi đang đến gần!!!',
+            subtitle: '"Đồng hồ đang đếm ngược🕰️"',
+            para1: 'Mật thư này được gửi đi với mong muốn bạn đến chung vui trong khoảnh khắc đặc biệt này.',
+            para2: 'Sự hiện diện của bạn chính là món quà ý nghĩa nhất giúp bức ảnh thanh xuân của Yến Nhi trở nên trọn vẹn. Hẹn gặp bạn tại địa điểm bên dưới!',
+            time: '10:00 - 11:45 — Thứ Bảy, Ngày 12/12/2026',
+            location: 'THPT LÊ QUÝ ĐÔN – HÀ ĐÔNG',
+            locationNote: 'Số 4 Nhuệ Giang, phường Hà Đông, Hà Nội',
+            contact: 'SĐT: 0906240088'
+        };
+
+        let currentData = Object.assign({}, DEFAULT_DATA);
+        let isSoundEnabled = true;
+        let isTyping = false;
+        let typingTimeouts = [];
+        let isLocationRevealed = false;
+        let isDecodingLocation = false;
+        let locationDecodeTimer = null;
+        let cipherScrambleTimer = null;
+        let isGuestMode = false;
+        let audioCtx = null;
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-message');
+            if (!banner || !textEl) return;
+            textEl.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(function () {
+                banner.classList.add('hidden');
+            }, 2600);
+        }
+
+        function copyTextFallback(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(function () {});
+                }
+                return audioCtx;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function toggleSound() {
+            isSoundEnabled = !isSoundEnabled;
+            const iconEl = document.getElementById('sound-icon');
+            const labelEl = document.getElementById('sound-label');
+            if (iconEl) iconEl.textContent = isSoundEnabled ? '🔊' : '🔇';
+            if (labelEl) labelEl.textContent = isSoundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+            if (isSoundEnabled) {
+                getAudioContext();
+                playLineBell();
+            }
+        }
+
+        function playTypeClick(isSpace) {
+            if (!isSoundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = isSpace ? 'triangle' : 'square';
+                osc.frequency.setValueAtTime(isSpace ? 130 : 210 + Math.random() * 50, now);
+                osc.frequency.exponentialRampToValueAtTime(45, now + 0.025);
+                gain.gain.setValueAtTime(isSpace ? 0.04 : 0.03, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.03);
+            } catch (err) {}
+        }
+
+        function playLineBell() {
+            if (!isSoundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1180, now);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.26);
+            } catch (err) {}
+        }
+
+        function playStampThud() {
+            if (!isSoundEnabled) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(145, now);
+                osc.frequency.exponentialRampToValueAtTime(38, now + 0.16);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.18);
+            } catch (err) {}
+        }
+
+        function clearTypingTimers() {
+            typingTimeouts.forEach(function (id) {
+                clearTimeout(id);
+            });
+            typingTimeouts = [];
+            isTyping = false;
+            ['dossier-greeting', 'dossier-title', 'dossier-subtitle', 'type-para-1', 'type-para-2', 'type-time', 'type-contact'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('typewriter-cursor');
+            });
+        }
+
+        function setCipheredLocationText(tickValue) {
+            const locEl = document.getElementById('type-location');
+            if (!locEl || isLocationRevealed || isDecodingLocation) return;
+            const target = currentData.location || 'THPT LÊ QUÝ ĐÔN – HÀ ĐÔNG';
+            const charset = 'ABCDEF0123456789#@$%&*?!<>';
+            const tick = typeof tickValue === 'number' ? tickValue : 0;
+            let scrambled = '';
+            for (let i = 0; i < target.length; i++) {
+                const ch = target[i];
+                if (ch === ' ' || ch === '-' || ch === '–' || ch === ',') {
+                    scrambled += ch;
+                } else {
+                    scrambled += charset[(i * 5 + tick * 2) % charset.length];
+                }
+            }
+            locEl.textContent = scrambled;
+        }
+
+        function startCipherScramble() {
+            if (cipherScrambleTimer) {
+                clearInterval(cipherScrambleTimer);
+                cipherScrambleTimer = null;
+            }
+            if (isLocationRevealed || isDecodingLocation) return;
+            let tick = 0;
+            setCipheredLocationText(tick);
+            cipherScrambleTimer = setInterval(function () {
+                if (isLocationRevealed || isDecodingLocation) {
+                    clearInterval(cipherScrambleTimer);
+                    cipherScrambleTimer = null;
+                    return;
+                }
+                tick++;
+                setCipheredLocationText(tick);
+            }, 90);
+        }
+
+        function typeText(elementId, text, speed, onDone) {
+            const el = document.getElementById(elementId);
+            if (!el) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            el.textContent = '';
+            const safeText = String(text || '');
+            if (!safeText) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+
+            el.classList.add('typewriter-cursor');
+            let idx = 0;
+            function step() {
+                if (!isTyping) {
+                    el.textContent = safeText;
+                    el.classList.remove('typewriter-cursor');
+                    if (typeof onDone === 'function') onDone();
+                    return;
+                }
+                if (idx < safeText.length) {
+                    const ch = safeText.charAt(idx);
+                    el.textContent += ch;
+                    playTypeClick(ch === ' ');
+                    idx++;
+                    const timerId = setTimeout(step, speed);
+                    typingTimeouts.push(timerId);
+                } else {
+                    el.classList.remove('typewriter-cursor');
+                    playLineBell();
+                    if (typeof onDone === 'function') onDone();
+                }
+            }
+            step();
+        }
+
+        function runDossierTypewriter() {
+            clearTypingTimers();
+            isTyping = true;
+            isLocationRevealed = false;
+            isDecodingLocation = false;
+            if (locationDecodeTimer) {
+                clearInterval(locationDecodeTimer);
+                locationDecodeTimer = null;
+            }
+
+            const badgeEl = document.getElementById('cipher-badge');
+            const noteEl = document.getElementById('location-note');
+            const locEl = document.getElementById('type-location');
+            if (badgeEl) {
+                badgeEl.classList.remove('hidden');
+                badgeEl.textContent = '🔐 Chạm hoặc di chuột để giải mã';
+            }
+            if (noteEl) {
+                noteEl.classList.add('hidden');
+                noteEl.textContent = '';
+            }
+            if (locEl) {
+                locEl.classList.add('text-crimson', 'tracking-wider');
+                locEl.classList.remove('text-ink', 'tracking-normal');
+            }
+            startCipherScramble();
+
+            const codeEl = document.getElementById('dossier-doc-number');
+            if (codeEl) codeEl.textContent = currentData.docNumber;
+
+            ['dossier-greeting', 'dossier-title', 'dossier-subtitle', 'type-para-1', 'type-para-2', 'type-time', 'type-contact'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '';
+            });
+
+            const sequence = [
+                { id: 'dossier-greeting', text: `${currentData.guestName}`, speed: 34, pause: 180 },
+                { id: 'dossier-title', text: currentData.title, speed: 32, pause: 160 },
+                { id: 'dossier-subtitle', text: currentData.subtitle, speed: 34, pause: 240 },
+                { id: 'type-para-1', text: currentData.para1, speed: 36, pause: 220 },
+                { id: 'type-para-2', text: currentData.para2, speed: 36, pause: 200 },
+                { id: 'type-time', text: currentData.time, speed: 30, pause: 170 },
+                { id: 'type-contact', text: currentData.contact, speed: 30, pause: 0 }
+            ];
+
+            function runStepAt(index) {
+                if (!isTyping) return;
+                if (index >= sequence.length) {
+                    isTyping = false;
+                    return;
+                }
+                const item = sequence[index];
+                typeText(item.id, item.text, item.speed, function () {
+                    if (!isTyping) return;
+                    if (index + 1 >= sequence.length) {
+                        isTyping = false;
+                        return;
+                    }
+                    const nextTimer = setTimeout(function () {
+                        runStepAt(index + 1);
+                    }, item.pause || 120);
+                    typingTimeouts.push(nextTimer);
+                });
+            }
+
+            runStepAt(0);
+        }
+
+        function skipTypewriter() {
+            clearTypingTimers();
+            const greetingEl = document.getElementById('dossier-greeting');
+            const codeEl = document.getElementById('dossier-doc-number');
+            const titleEl = document.getElementById('dossier-title');
+            const subtitleEl = document.getElementById('dossier-subtitle');
+            const p1El = document.getElementById('type-para-1');
+            const p2El = document.getElementById('type-para-2');
+            const timeEl = document.getElementById('type-time');
+            const contactEl = document.getElementById('type-contact');
+
+            if (greetingEl) greetingEl.textContent = `${currentData.guestName}`;
+            if (codeEl) codeEl.textContent = currentData.docNumber;
+            if (titleEl) titleEl.textContent = currentData.title;
+            if (subtitleEl) subtitleEl.textContent = currentData.subtitle;
+            if (p1El) p1El.textContent = currentData.para1;
+            if (p2El) p2El.textContent = currentData.para2;
+            if (timeEl) timeEl.textContent = currentData.time;
+            if (contactEl) contactEl.textContent = currentData.contact;
+
+            if (!isLocationRevealed && !isDecodingLocation) {
+                startCipherScramble();
+            }
+        }
+
+        function openDossier() {
+            if (!isGuestMode) {
+                const coverGuestInput = document.getElementById('cover-quick-guest-input');
+                if (coverGuestInput && coverGuestInput.value.trim() !== '') {
+                    currentData.guestName = coverGuestInput.value.trim();
+                    syncInputsWithCurrentData();
+                }
+            }
+
+            getAudioContext();
+            playStampThud();
+            const coverEl = document.getElementById('cover-screen');
+            const dossierEl = document.getElementById('dossier-screen');
+            const topControlsEl = document.getElementById('top-controls');
+
+            if (coverEl) {
+                coverEl.style.opacity = '0';
+                coverEl.style.transform = 'scale(0.97)';
+                setTimeout(function () {
+                    coverEl.classList.add('hidden');
+                    if (dossierEl) {
+                        dossierEl.classList.remove('hidden');
+                        dossierEl.classList.add('dossier-enter');
+                    }
+                    if (topControlsEl) {
+                        topControlsEl.classList.remove('hidden');
+                    }
+                    runDossierTypewriter();
+                }, 220);
+            } else {
+                if (dossierEl) dossierEl.classList.remove('hidden');
+                if (topControlsEl) topControlsEl.classList.remove('hidden');
+                runDossierTypewriter();
+            }
+        }
+
+        function revealLocation() {
+            if (isLocationRevealed || isDecodingLocation) return;
+            isDecodingLocation = true;
+            if (cipherScrambleTimer) {
+                clearInterval(cipherScrambleTimer);
+                cipherScrambleTimer = null;
+            }
+
+            const locEl = document.getElementById('type-location');
+            const badgeEl = document.getElementById('cipher-badge');
+            const noteEl = document.getElementById('location-note');
+            if (!locEl) {
+                isDecodingLocation = false;
+                return;
+            }
+
+            const targetText = currentData.location || '';
+            const charset = 'ABCDEF0123456789#@$%&*?!<>';
+            let lockedCount = 0;
+            let tick = 0;
+
+            locationDecodeTimer = setInterval(function () {
+                tick++;
+                if (tick % 2 === 0) {
+                    lockedCount++;
+                    playTypeClick(false);
+                }
+
+                let frameText = '';
+                for (let i = 0; i < targetText.length; i++) {
+                    const ch = targetText[i];
+                    if (i < lockedCount) {
+                        frameText += ch;
+                    } else if (ch === ' ' || ch === '-' || ch === '–' || ch === ',') {
+                        frameText += ch;
+                    } else {
+                        frameText += charset[(i * 7 + tick * 3) % charset.length];
+                    }
+                }
+                locEl.textContent = frameText;
+
+                if (lockedCount >= targetText.length) {
+                    clearInterval(locationDecodeTimer);
+                    locationDecodeTimer = null;
+                    isDecodingLocation = false;
+                    isLocationRevealed = true;
+
+                    locEl.textContent = targetText;
+                    locEl.classList.remove('text-crimson', 'tracking-wider');
+                    locEl.classList.add('text-ink', 'tracking-normal');
+
+                    if (badgeEl) badgeEl.classList.add('hidden');
+                    if (noteEl && currentData.locationNote) {
+                        noteEl.textContent = `Địa chỉ chi tiết: ${currentData.locationNote}`;
+                        noteEl.classList.remove('hidden');
+                    }
+                    playLineBell();
+                }
+            }, 35);
+        }
+
+        function bindLocationCipherEvents() {
+            const cipherBox = document.getElementById('location-cipher-box');
+            if (!cipherBox) return;
+            cipherBox.addEventListener('click', revealLocation);
+            cipherBox.addEventListener('mouseenter', revealLocation);
+        }
+
+        function applyGuestModeUI() {
+            if (!isGuestMode) return;
+            const btnEditor = document.getElementById('btn-open-editor');
+            const btnQuickGuest = document.getElementById('btn-quick-guest');
+            const btnCopyGuest = document.getElementById('btn-copy-guest-link');
+            const coverOwnerBar = document.getElementById('cover-owner-bar');
+            const inlineGuestEditor = document.getElementById('inline-guest-editor');
+            if (btnEditor) btnEditor.classList.add('hidden');
+            if (btnQuickGuest) btnQuickGuest.classList.add('hidden');
+            if (btnCopyGuest) btnCopyGuest.classList.add('hidden');
+            if (coverOwnerBar) coverOwnerBar.classList.add('hidden');
+            if (inlineGuestEditor) inlineGuestEditor.classList.add('hidden');
+        }
+
+        function toggleInlineGuestEditor() {
+            if (isGuestMode) return;
+            const box = document.getElementById('inline-guest-editor');
+            const input = document.getElementById('inline-guest-input');
+            if (!box) return;
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden') && input) {
+                input.value = currentData.guestName || '';
+                input.focus();
+                input.select();
+            }
+        }
+
+        function applyInlineGuestName() {
+            if (isGuestMode) return;
+            const input = document.getElementById('inline-guest-input');
+            if (!input) return;
+            const newName = input.value.trim();
+            if (!newName) {
+                showToast('Vui lòng nhập tên khách mời');
+                return;
+            }
+            currentData.guestName = newName;
+            syncInputsWithCurrentData();
+            const box = document.getElementById('inline-guest-editor');
+            if (box) box.classList.add('hidden');
+            runDossierTypewriter();
+            showToast(`Đã đổi tên khách mời thành "${newName}"`);
+        }
+
+        function saveCoverGuestName() {
+            if (isGuestMode) return;
+            const input = document.getElementById('cover-quick-guest-input');
+            if (!input) return;
+            const newName = input.value.trim();
+            if (!newName) {
+                showToast('Vui lòng nhập tên khách mời');
+                return;
+            }
+            currentData.guestName = newName;
+            syncInputsWithCurrentData();
+            showToast(`Đã lưu tên khách mời: ${newName}`);
+        }
+
+        function openEditorModal() {
+            if (isGuestMode) return;
+            syncInputsWithCurrentData();
+            const modal = document.getElementById('editor-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeEditorModal() {
+            const modal = document.getElementById('editor-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function syncInputsWithCurrentData() {
+            const map = {
+                'input-guest-name': currentData.guestName,
+                'input-doc-number': currentData.docNumber,
+                'input-title': currentData.title,
+                'input-subtitle': currentData.subtitle,
+                'input-para-1': currentData.para1,
+                'input-para-2': currentData.para2,
+                'input-time': currentData.time,
+                'input-location': currentData.location,
+                'input-location-note': currentData.locationNote,
+                'input-contact': currentData.contact,
+                'cover-quick-guest-input': currentData.guestName,
+                'inline-guest-input': currentData.guestName
+            };
+            Object.keys(map).forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) el.value = map[id] || '';
+            });
+        }
+
+        function readInputsToCurrentData() {
+            const getVal = function (id, fallback) {
+                const el = document.getElementById(id);
+                return el && el.value.trim() !== '' ? el.value.trim() : fallback;
+            };
+            currentData.guestName = getVal('input-guest-name', DEFAULT_DATA.guestName);
+            currentData.docNumber = getVal('input-doc-number', DEFAULT_DATA.docNumber);
+            currentData.title = getVal('input-title', DEFAULT_DATA.title);
+            currentData.subtitle = getVal('input-subtitle', DEFAULT_DATA.subtitle);
+            currentData.para1 = getVal('input-para-1', DEFAULT_DATA.para1);
+            currentData.para2 = getVal('input-para-2', DEFAULT_DATA.para2);
+            currentData.time = getVal('input-time', DEFAULT_DATA.time);
+            currentData.location = getVal('input-location', DEFAULT_DATA.location);
+            currentData.locationNote = getVal('input-location-note', DEFAULT_DATA.locationNote);
+            currentData.contact = getVal('input-contact', DEFAULT_DATA.contact);
+
+            const coverCodeEl = document.getElementById('cover-archive-code');
+            if (coverCodeEl) {
+                coverCodeEl.textContent = `MÃ LƯU TRỮ: ${currentData.archiveCode}`;
+            }
+        }
+
+        function applyEditorChanges(event) {
+            if (event) event.preventDefault();
+            readInputsToCurrentData();
+            closeEditorModal();
+            runDossierTypewriter();
+            showToast('Đã cập nhật nội dung mật thư');
+        }
+
+        function copyPersonalizedGuestLink() {
+            readInputsToCurrentData();
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('guest', currentData.guestName);
+                url.searchParams.set('view', 'guest');
+                const finalUrl = url.toString();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(finalUrl).then(function () {
+                        showToast('Đã sao chép link mời cá nhân hóa');
+                    }).catch(function () {
+                        copyTextFallback(finalUrl);
+                        showToast('Đã sao chép link mời cá nhân hóa');
+                    });
+                } else {
+                    copyTextFallback(finalUrl);
+                    showToast('Đã sao chép link mời cá nhân hóa');
+                }
+            } catch (e) {
+                showToast('Không thể tạo link trong môi trường hiện tại');
+            }
+        }
+
+        function loadParamsFromURL() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const guestParam = params.get('guest');
+                const viewParam = params.get('view');
+                if (guestParam && guestParam.trim() !== '') {
+                    currentData.guestName = guestParam.trim();
+                }
+                if (viewParam === 'guest' || (guestParam && guestParam.trim() !== '')) {
+                    isGuestMode = true;
+                }
+            } catch (e) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            bindLocationCipherEvents();
+            loadParamsFromURL();
+            syncInputsWithCurrentData();
+            applyGuestModeUI();
+            startCipherScramble();
+        });
+    </script>
+</body>
+</html>
